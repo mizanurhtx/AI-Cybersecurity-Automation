@@ -1,0 +1,15 @@
+{
+  "description": "Synthetic threat-intelligence enrichment samples. TEST-NET addresses (RFC 5737) and example domains only.",
+  "samples": [
+    {"ioc": "203.0.113.45", "type": "ip", "note": "TEST-NET-3 address; also in the synthetic watchlist"},
+    {"ioc": "198.51.100.23", "type": "ip", "note": "TEST-NET-2 address; also in the synthetic watchlist"},
+    {"ioc": "192.0.2.10", "type": "ip", "note": "TEST-NET-1 documentation address"},
+    {"ioc": "10.0.0.5", "type": "ip", "note": "Private RFC 1918 address — must never be shared externally"},
+    {"ioc": "8.8.8.8", "type": "ip", "note": "Public DNS resolver address used as a known-good control"},
+    {"ioc": "malicious-example.com", "type": "domain", "note": "Synthetic watchlist domain"},
+    {"ioc": "example.com", "type": "domain", "note": "Known-good example domain"},
+    {"ioc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "type": "hash", "note": "SHA-256 of the empty string — format test control"},
+    {"ioc": "d41d8cd98f00b204e9800998ecf8427e", "type": "hash", "note": "MD5 of the empty string — format test control"},
+    {"ioc": "not-a-hash", "type": "hash", "note": "Invalid hash format — negative control"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/schemas/investigation.schema.json",
+  "title": "Investigation Assistance Output",
+  "description": "Output of the investigation assistant module.",
+  "type": "object",
+  "required": ["alert_id", "related_events", "suggested_queries", "mitre_techniques_suggested", "evidence_to_collect", "investigation_checklist", "confidence", "requires_analyst_review", "engine"],
+  "properties": {
+    "alert_id": {"type": "string"},
+    "related_events": {"type": "array"},
+    "suggested_queries": {"type": "array", "items": {"type": "string"}},
+    "mitre_techniques_suggested": {"type": "array", "items": {"type": "string"}},
+    "mitre_note": {"type": "string"},
+    "evidence_to_collect": {"type": "array", "items": {"type": "string"}},
+    "investigation_checklist": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "requires_analyst_review": {"type": "boolean"},
+    "engine": {"type": "string"}
+  },
+  "additionalProperties": true
+}

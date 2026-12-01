@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/schemas/phishing.schema.json",
+  "title": "Synthetic Email for Phishing Analysis",
+  "description": "Synthetic email (headers, body, URLs, sender). Links are never opened.",
+  "type": "object",
+  "required": ["message_id", "sender"],
+  "properties": {
+    "message_id": {"type": "string", "minLength": 1},
+    "sender": {"type": "string", "minLength": 1},
+    "sender_display_name": {"type": "string"},
+    "reply_to": {"type": "string"},
+    "subject": {"type": "string"},
+    "body": {"type": "string"},
+    "urls": {"type": "array", "items": {"type": "string"}},
+    "spf_result": {"type": "string", "enum": ["pass", "fail", "softfail", "none"]},
+    "dkim_result": {"type": "string", "enum": ["pass", "fail", "none"]},
+    "dmarc_result": {"type": "string", "enum": ["pass", "fail", "none"]},
+    "received_from": {"type": "string"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,55 @@
+{
+  "description": "Synthetic phishing-analysis samples. All senders, domains, and URLs are fictional. Links must never be opened.",
+  "samples": [
+    {
+      "message_id": "PHISH-001", "label": "phishing",
+      "sender": "support@micros0ft-security.example", "sender_display_name": "Microsoft Support",
+      "reply_to": "helpdesk@malicious-example.com",
+      "subject": "URGENT: Your account will be suspended - verify now",
+      "body": "Your account will be suspended immediately. Click the link below to verify your password now.",
+      "urls": ["https://micros0ft-security.example/login?user=1"],
+      "spf_result": "fail", "dkim_result": "fail", "dmarc_result": "fail",
+      "received_from": "198.51.100.23"
+    },
+    {
+      "message_id": "PHISH-002", "label": "phishing",
+      "sender": "billing@invoice-update.example", "sender_display_name": "Billing Department",
+      "reply_to": "billing@invoice-update.example",
+      "subject": "Action required: unpaid invoice",
+      "body": "Your invoice is overdue. Download the attached document immediately to avoid late fees.",
+      "urls": ["http://203.0.113.45/invoice.pdf"],
+      "spf_result": "softfail", "dkim_result": "none", "dmarc_result": "fail",
+      "received_from": "203.0.113.45"
+    },
+    {
+      "message_id": "PHISH-003", "label": "benign",
+      "sender": "noreply@example.com", "sender_display_name": "Example Newsletter",
+      "reply_to": "noreply@example.com",
+      "subject": "Your monthly newsletter",
+      "body": "Here is your monthly newsletter with product updates and community news.",
+      "urls": ["https://example.com/newsletter"],
+      "spf_result": "pass", "dkim_result": "pass", "dmarc_result": "pass",
+      "received_from": "192.0.2.10"
+    },
+    {
+      "message_id": "PHISH-004", "label": "suspicious",
+      "sender": "ceo@company.example", "sender_display_name": "Chief Executive",
+      "reply_to": "ceo-personal@example.net",
+      "subject": "Quick request",
+      "body": "Are you available? I need you to process an urgent payment. Please reply quickly.",
+      "urls": [],
+      "spf_result": "pass", "dkim_result": "pass", "dmarc_result": "pass",
+      "received_from": "192.0.2.20"
+    },
+    {
+      "message_id": "PHISH-005", "label": "benign",
+      "sender": "it-helpdesk@example.com", "sender_display_name": "IT Helpdesk",
+      "reply_to": "it-helpdesk@example.com",
+      "subject": "Planned maintenance window this weekend",
+      "body": "Reminder: planned maintenance this Saturday from 02:00 to 04:00. No action is required from you.",
+      "urls": ["https://intranet.example.com/maintenance"],
+      "spf_result": "pass", "dkim_result": "pass", "dmarc_result": "pass",
+      "received_from": "192.0.2.30"
+    }
+  ]
+}
