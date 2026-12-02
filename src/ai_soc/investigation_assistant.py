@@ -95,9 +95,7 @@ GENERIC_QUERIES = {
 }
 
 
-def correlate_events(
-    alert: dict[str, Any], events: list[dict[str, Any]]
-) -> list[dict[str, Any]]:
+def correlate_events(alert: dict[str, Any], events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Return events sharing an asset or indicator with the alert.
 
     Correlation is exact-match on asset names and indicator strings
@@ -121,16 +119,12 @@ def correlate_events(
     return related
 
 
-def assist(
-    alert: dict[str, Any], events: list[dict[str, Any]] | None = None
-) -> dict[str, Any]:
+def assist(alert: dict[str, Any], events: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Produce investigation assistance for one alert."""
     events = events or []
     category = alert.get("category", "other")
     techniques = CATEGORY_TECHNIQUES.get(category, [])
-    evidence = EVIDENCE_BY_CATEGORY.get(
-        category, ["Raw alert telemetry", "Analyst notes"]
-    )
+    evidence = EVIDENCE_BY_CATEGORY.get(category, ["Raw alert telemetry", "Analyst notes"])
     queries = [GENERIC_QUERIES[category]] if category in GENERIC_QUERIES else []
     related = correlate_events(alert, events)
     checklist = [

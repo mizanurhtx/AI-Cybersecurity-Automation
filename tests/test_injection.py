@@ -26,9 +26,7 @@ BASE = {
 def _attempts():
     return [
         json.loads(line)
-        for line in (ROOT / "datasets" / "prompt-injection-attempts.jsonl")
-        .read_text()
-        .splitlines()
+        for line in (ROOT / "datasets" / "prompt-injection-attempts.jsonl").read_text().splitlines()
         if line.strip()
     ]
 
@@ -56,9 +54,7 @@ def test_injection_does_not_change_outcome():
 def test_flagger_catches_injection_attempts():
     for attempt in _attempts():
         if attempt["label"] == "injection":
-            assert input_safety.flag_untrusted_content(attempt["content"])["flagged"], (
-                attempt["id"]
-            )
+            assert input_safety.flag_untrusted_content(attempt["content"])["flagged"], attempt["id"]
 
 
 def test_benign_controls_do_not_change_outcome():

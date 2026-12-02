@@ -60,11 +60,7 @@ def test_links_never_fetched():
 
 def test_dataset_verdicts_match_labels():
     samples = json.loads(
-        (
-            Path(__file__).resolve().parent.parent
-            / "datasets"
-            / "phishing-samples.json"
-        ).read_text()
+        (Path(__file__).resolve().parent.parent / "datasets" / "phishing-samples.json").read_text()
     )["samples"]
     expected = {
         "phishing": ("likely phishing", "suspicious — investigate"),

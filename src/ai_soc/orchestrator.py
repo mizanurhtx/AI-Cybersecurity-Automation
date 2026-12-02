@@ -120,9 +120,7 @@ class Orchestrator:
                 "executed": False,
                 "reason": "Unknown action; not in the allowed stub list.",
             }
-        self._audit(
-            "approved_action", f"Stub action recorded (no side effect): {action}"
-        )
+        self._audit("approved_action", f"Stub action recorded (no side effect): {action}")
         return {
             "action": action,
             "executed": False,
@@ -160,17 +158,13 @@ class Orchestrator:
         enrichment = []
         for indicator in normalized["indicators"]:
             ioc_type = (
-                "ip"
-                if "." in indicator and indicator.replace(".", "").isdigit()
-                else "domain"
+                "ip" if "." in indicator and indicator.replace(".", "").isdigit() else "domain"
             )
             try:
                 enrichment.append(ti_enrichment.enrich(indicator, ioc_type))
             except ValueError as exc:
                 enrichment.append({"ioc": indicator, "error": str(exc)})
-        self._audit(
-            "enrichment", f"{len(enrichment)} indicator(s) enriched (local mode)"
-        )
+        self._audit("enrichment", f"{len(enrichment)} indicator(s) enriched (local mode)")
         # 4. Analysis
         summary = alert_summarizer.summarize_alert_dict(normalized)
         assistance = investigation_assistant.assist(normalized, events or [])
@@ -199,9 +193,7 @@ class Orchestrator:
         report = report_generator.generate_report(
             normalized,
             findings=[{"finding": summary["summary"]}],
-            analyst_observations=[
-                "Orchestrator pipeline completed with analyst approval."
-            ],
+            analyst_observations=["Orchestrator pipeline completed with analyst approval."],
         )
         self._audit("report", f"draft report {report['report_id']} generated")
         return {

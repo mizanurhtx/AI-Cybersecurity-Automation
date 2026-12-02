@@ -68,9 +68,7 @@ def analyze_phishing(email: Email) -> dict[str, Any]:
     def add(points: int, indicator: str, evidence: str, detail: str = "") -> None:
         nonlocal score
         score += points
-        indicators.append(
-            {"indicator": indicator, "evidence": evidence, "detail": detail}
-        )
+        indicators.append({"indicator": indicator, "evidence": evidence, "detail": detail})
 
     # --- Authentication observations (SPF / DKIM / DMARC) ---
     auth_obs = {
@@ -100,9 +98,7 @@ def analyze_phishing(email: Email) -> dict[str, Any]:
             "Message failed DMARC alignment/policy.",
         )
     if email.spf_result == "pass" and email.dkim_result == "pass":
-        auth_obs["note"] = (
-            "SPF and DKIM pass; authentication alone does not prove legitimacy."
-        )
+        auth_obs["note"] = "SPF and DKIM pass; authentication alone does not prove legitimacy."
 
     # --- Sender / display-name mismatch ---
     sender_domain = _domain_of(email.sender)

@@ -40,17 +40,12 @@ def test_invalid_ip():
 
 
 def test_hash_classification():
-    assert (
-        ti_enrichment.classify_hash("d41d8cd98f00b204e9800998ecf8427e")["algorithm"]
-        == "MD5"
-    )
+    assert ti_enrichment.classify_hash("d41d8cd98f00b204e9800998ecf8427e")["algorithm"] == "MD5"
     assert ti_enrichment.classify_hash("not-a-hash")["valid_format"] is False
 
 
 def test_external_enricher_refused_for_private_ip():
-    out = ti_enrichment.enrich(
-        "10.0.0.5", "ip", external_enricher=lambda i, t: "leaked"
-    )
+    out = ti_enrichment.enrich("10.0.0.5", "ip", external_enricher=lambda i, t: "leaked")
     assert "refused" in out["external_enrichment"]
 
 

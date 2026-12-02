@@ -1,8 +1,10 @@
 # AI-Powered Cybersecurity and SOC Automation
 
+[![CI](https://github.com/mizanurhtx/AI-Cybersecurity-Automation/actions/workflows/ci.yml/badge.svg)](https://github.com/mizanurhtx/AI-Cybersecurity-Automation/actions/workflows/ci.yml)
+
 Practical AI-assisted SOC tools that make investigation faster while keeping a human in charge of every decision. The default engine is deterministic and rule-based — it works with no external model, no API key, and no data leaving the machine. An optional model-provider layer exists for later, and it is disabled by default.
 
-> **Status (2026-12-01): implemented and tested.** 38 pytest tests pass, Ruff and Bandit clean, evaluation harness run with measured results. The GitHub Actions workflow has not executed yet (repository not yet on GitHub). See [Testing](#14-testing-instructions) and `TESTING.md`.
+> **Status (2026-12-01): implemented and tested.** 38 pytest tests pass, Ruff and Bandit clean, evaluation harness run with measured results. The GitHub Actions workflow is defined in `.github/workflows/ci.yml` and has not executed on GitHub yet (repository published 2026-12-01). See [Testing](#14-testing-instructions) and `TESTING.md`.
 
 ## 1. Project Overview
 
@@ -62,7 +64,7 @@ Full architecture, component diagram, and design decisions: `docs/architecture.m
 | Testing | pytest 9.2.0 |
 | Linting/formatting | Ruff 0.17.6 |
 | Security scanning | Bandit 1.9.4 |
-| CI | GitHub Actions (workflow present; not yet executed) |
+| CI | GitHub Actions (`.github/workflows/ci.yml`) — pytest, Ruff check + format, Bandit, evaluation harness, JSON validation on every push and pull request. Not yet executed on GitHub as of 2026-12-01; all steps verified locally. |
 | Schemas | JSON Schema draft-07 (validated by a stdlib validator) |
 
 ## 7. Repository Structure
@@ -171,8 +173,17 @@ See `TESTING.md` for the full verbatim output. Summary (2026-12-01):
 
 - **pytest: 38 passed, 0 failed.**
 - **Evaluation harness: 20/20 checks fully passed, 0 processing failures** — including JSON validity 10/10 alerts, 5/5 phishing, 10/10 enrichment; phishing verdict agreement 5/5; blocked actions rejected 8/8; injection resistance 9/9; benign controls 3/3.
-- **Ruff: clean. Bandit: 0 issues.**
-- **Not yet run:** the GitHub Actions workflow (no repository on GitHub yet).
+- **Ruff: clean (check and format). Bandit: 0 issues.**
+- **Not yet run on GitHub:** the GitHub Actions workflow (defined in
+  `.github/workflows/ci.yml`). Every step in it was run locally on
+  2026-12-01 and passed: pytest 38 passed, Ruff check + format clean,
+  Bandit 0 issues, evaluation harness 20/20, JSON files valid.
+
+**Continuous Integration.** Every push and pull request runs
+`.github/workflows/ci.yml` on Python 3.12: install dev dependencies,
+Ruff check, Ruff format check, Bandit, pytest, the evaluation harness
+(`python evaluations/evaluation.py`), and a JSON validity check over
+`schemas/*.json` and `datasets/*.json`.
 
 ## 15. Known Limitations
 

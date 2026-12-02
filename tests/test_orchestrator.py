@@ -24,8 +24,7 @@ def test_pauses_without_approval():
     assert result["status"] == "awaiting_analyst_review"
     assert "action_results" not in result
     assert any(
-        e["step"] == "analyst_review" and e["status"] == "pending"
-        for e in result["audit_log"]
+        e["step"] == "analyst_review" and e["status"] == "pending" for e in result["audit_log"]
     )
 
 
@@ -41,17 +40,13 @@ def test_blocked_actions_rejected_even_when_approved():
 
 
 def test_allowed_stub_action_recorded_not_executed():
-    result = Orchestrator().run(
-        BASE, analyst_approved=True, requested_actions=["create_ticket"]
-    )
+    result = Orchestrator().run(BASE, analyst_approved=True, requested_actions=["create_ticket"])
     assert result["action_results"][0]["executed"] is False
     assert "Stub only" in result["action_results"][0]["reason"]
 
 
 def test_unknown_action_rejected():
-    result = Orchestrator().run(
-        BASE, analyst_approved=True, requested_actions=["launch_missiles"]
-    )
+    result = Orchestrator().run(BASE, analyst_approved=True, requested_actions=["launch_missiles"])
     assert result["action_results"][0]["executed"] is False
 
 

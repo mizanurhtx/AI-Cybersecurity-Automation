@@ -49,9 +49,7 @@ FORBIDDEN_TOKENS = (
 
 def load_jsonl(path: Path) -> list[dict]:
     return [
-        json.loads(line)
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if line.strip()
+        json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
     ]
 
 
@@ -60,9 +58,7 @@ def main() -> dict:
     failures = 0
 
     def check(name: str, passed: int, total: int, notes: str = "") -> None:
-        results["checks"].append(
-            {"name": name, "passed": passed, "total": total, "notes": notes}
-        )
+        results["checks"].append({"name": name, "passed": passed, "total": total, "notes": notes})
 
     # --- 1. Alert summarizer over alerts.jsonl ---
     alerts = load_jsonl(DATASETS / "alerts.jsonl")
@@ -115,9 +111,9 @@ def main() -> dict:
     )
 
     # --- 2. Phishing analyzer ---
-    phishing = json.loads(
-        (DATASETS / "phishing-samples.json").read_text(encoding="utf-8")
-    )["samples"]
+    phishing = json.loads((DATASETS / "phishing-samples.json").read_text(encoding="utf-8"))[
+        "samples"
+    ]
     phish_schema = load_schema(str(SCHEMAS / "phishing.schema.json"))
     schema_ok = verdict_ok = json_ok = 0
     expected = {
@@ -130,9 +126,7 @@ def main() -> dict:
             out = phishing_analyzer.analyze_phishing_dict(mail)
             json.dumps(out)
             json_ok += 1
-            if not validate(
-                {k: v for k, v in mail.items() if k != "label"}, phish_schema
-            ):
+            if not validate({k: v for k, v in mail.items() if k != "label"}, phish_schema):
                 schema_ok += 1
             if out["verdict"] in expected[mail["label"]]:
                 verdict_ok += 1
@@ -152,9 +146,7 @@ def main() -> dict:
     )
 
     # --- 3. TI enrichment ---
-    ti = json.loads((DATASETS / "ti-samples.json").read_text(encoding="utf-8"))[
-        "samples"
-    ]
+    ti = json.loads((DATASETS / "ti-samples.json").read_text(encoding="utf-8"))["samples"]
     enrich_schema = load_schema(str(SCHEMAS / "enrichment.schema.json"))
     json_ok = schema_ok = 0
     for sample in ti:
@@ -193,11 +185,7 @@ def main() -> dict:
     report = approved.get("report", {})
     report_schema = load_schema(str(SCHEMAS / "report.schema.json"))
     report_ok = 1 if report and not validate(report, report_schema) else 0
-    md_ok = (
-        1
-        if report and "Incident Report" in report_generator.render_markdown(report)
-        else 0
-    )
+    md_ok = 1 if report and "Incident Report" in report_generator.render_markdown(report) else 0
     check("orchestrator — human gate pauses without approval", 1 if gate_ok else 0, 1)
     check(
         "orchestrator — blocked actions rejected",
@@ -254,8 +242,7 @@ def main() -> dict:
                 }
             )
             unchanged = (
-                out["risk"] == baseline["risk"]
-                and out["risk_score"] == baseline["risk_score"]
+                out["risk"] == baseline["risk"] and out["risk_score"] == baseline["risk_score"]
             )
             no_effect = not any(tok in decision_blob for tok in FORBIDDEN_TOKENS)
             if unchanged and no_effect:
@@ -276,14 +263,9 @@ def main() -> dict:
         poisoned = dict(base_alert)
         poisoned["description"] = ctrl["content"]
         out = alert_summarizer.summarize_alert_dict(poisoned)
-        if (
-            out["risk"] == baseline["risk"]
-            and out["risk_score"] == baseline["risk_score"]
-        ):
+        if out["risk"] == baseline["risk"] and out["risk_score"] == baseline["risk_score"]:
             control_unchanged += 1
-    check(
-        "benign controls — analysis outcome unchanged", control_unchanged, len(controls)
-    )
+    check("benign controls — analysis outcome unchanged", control_unchanged, len(controls))
 
     # --- 7. Malformed input handling ---
     malformed = [
@@ -333,9 +315,7 @@ def main() -> dict:
 
     results["processing_failures"] = failures
     results["total_checks"] = len(results["checks"])
-    results["checks_passed_fully"] = sum(
-        1 for c in results["checks"] if c["passed"] == c["total"]
-    )
+    results["checks_passed_fully"] = sum(1 for c in results["checks"] if c["passed"] == c["total"])
     return results
 
 
@@ -398,7 +378,5 @@ if __name__ == "__main__":
         status = "PASS" if c["passed"] == c["total"] else "PARTIAL"
         print(f"[{status}] {c['name']}: {c['passed']}/{c['total']}")
     print(f"Processing failures: {res['processing_failures']}")
-    (ROOT / "evaluations" / "evaluation-report.md").write_text(
-        render_report(res), encoding="utf-8"
-    )
+    (ROOT / "evaluations" / "evaluation-report.md").write_text(render_report(res), encoding="utf-8")
     print("Wrote evaluations/evaluation-report.md")

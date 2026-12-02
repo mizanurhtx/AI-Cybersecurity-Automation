@@ -86,9 +86,7 @@ def _risk_score(alert: Alert) -> tuple[int, list[str]]:
         evidence.append("asset_criticality=high (source field: asset_criticality)")
     if len(alert.indicators) >= 3:
         score += 1
-        evidence.append(
-            f"{len(alert.indicators)} indicators present (source field: indicators)"
-        )
+        evidence.append(f"{len(alert.indicators)} indicators present (source field: indicators)")
     if alert.category in ("malware", "phishing"):
         score += 1
         evidence.append(f"category={alert.category} (source field: category)")
@@ -128,8 +126,7 @@ def summarize_alert(alert: Alert) -> dict[str, Any]:
         # description is untrusted data and is never echoed into a
         # decision field; it is quoted separately, labelled as such.
         "summary": (
-            f"{alert.severity.upper()} {alert.category} alert from {alert.source}: "
-            f"{alert.title}."
+            f"{alert.severity.upper()} {alert.category} alert from {alert.source}: {alert.title}."
         ),
         "description_quoted_as_untrusted_data": alert.description,
         "risk": risk,

@@ -13,9 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def _load_jsonl(path):
     return [
-        json.loads(line)
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if line.strip()
+        json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
     ]
 
 
@@ -30,9 +28,7 @@ def test_alert_dataset_passes_schema():
 
 def test_phishing_dataset_passes_schema():
     schema = load_schema(str(ROOT / "schemas" / "phishing.schema.json"))
-    samples = json.loads((ROOT / "datasets" / "phishing-samples.json").read_text())[
-        "samples"
-    ]
+    samples = json.loads((ROOT / "datasets" / "phishing-samples.json").read_text())["samples"]
     assert len(samples) == 5
     for mail in samples:
         data = {k: v for k, v in mail.items() if k != "label"}

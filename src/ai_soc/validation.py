@@ -39,17 +39,11 @@ def validate(data: Any, schema: dict, path: str = "$") -> list[str]:
             return errors
         expected = tuple(_TYPE_MAP[t] for t in types)
         if not isinstance(data, expected):
-            errors.append(
-                f"{path}: expected {' or '.join(types)}, got {type(data).__name__}"
-            )
+            errors.append(f"{path}: expected {' or '.join(types)}, got {type(data).__name__}")
             return errors
     if "enum" in schema and data not in schema["enum"]:
         errors.append(f"{path}: value {data!r} not in enum {schema['enum']}")
-    if (
-        isinstance(data, str)
-        and "minLength" in schema
-        and len(data) < schema["minLength"]
-    ):
+    if isinstance(data, str) and "minLength" in schema and len(data) < schema["minLength"]:
         errors.append(f"{path}: string shorter than minLength {schema['minLength']}")
     if isinstance(data, (int, float)) and not isinstance(data, bool):
         if "minimum" in schema and data < schema["minimum"]:

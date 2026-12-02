@@ -33,9 +33,7 @@ def generate_report(
     if not timeline:
         unresolved.append("No timeline events were supplied; sequence is unverified.")
     if not containment_actions:
-        unresolved.append(
-            "No containment actions recorded; containment status unknown."
-        )
+        unresolved.append("No containment actions recorded; containment status unknown.")
     report = {
         "report_id": f"INC-{alert.get('alert_id', 'UNKNOWN')}",
         "title": alert.get("title", "Untitled incident"),

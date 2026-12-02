@@ -80,9 +80,7 @@ def classify_ip(ip: str) -> dict[str, Any]:
 def classify_domain(domain: str) -> dict[str, Any]:
     """Basic structural checks for a domain (no DNS lookup performed)."""
     domain = domain.strip().lower().rstrip(".")
-    valid = (
-        bool(re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", domain)) and len(domain) <= 253
-    )
+    valid = bool(re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", domain)) and len(domain) <= 253
     return {
         "input": domain,
         "valid_format": valid,
@@ -149,7 +147,5 @@ def enrich(ioc: str, ioc_type: str, external_enricher: Any = None) -> dict[str, 
                 result["external_enrichment"] = external_enricher(ioc, ioc_type)
             except Exception as exc:  # noqa: BLE001 - enrichment failure must not break the pipeline
                 result["external_enrichment"] = f"failed: {exc}"
-                result["uncertainty"].append(
-                    "External enrichment failed; local result stands."
-                )
+                result["uncertainty"].append("External enrichment failed; local result stands.")
     return result
