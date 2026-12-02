@@ -55,6 +55,10 @@ flowchart TD
 
 Full architecture, component diagram, and design decisions: `docs/architecture.md`.
 
+![Component architecture](docs/images/architecture.png)
+
+*Component architecture, rendered verbatim from the Mermaid diagram in `docs/architecture.md` — inputs, the deterministic engine in `src/ai_soc`, and outputs.*
+
 ## 6. Technology Stack
 
 | Layer | Technology |
@@ -145,7 +149,17 @@ python evaluations/evaluation.py
 
 ## 11. Screenshots or Diagrams
 
-Diagrams (Mermaid, in `docs/architecture.md`): data flow with human approval points; component architecture. No screenshots are included because the tool is a library/CLI-style package — outputs are JSON and Markdown, shown in `modules/` and `TESTING.md`. No fabricated screenshots are used anywhere.
+![Evaluation harness output](docs/images/evaluation.png)
+
+*`python evaluations/evaluation.py` (run 2026-12-01) — all 20 checks pass, 0 processing failures. The harness measures the deterministic engine on the synthetic datasets; the full report it writes is in [evaluations/evaluation-report.md](evaluations/evaluation-report.md).*
+
+![Test suite passing](docs/images/tests.png)
+
+*`pytest tests/ -v` (last 38 lines) — 38 passed in 0.12s. Full verbatim output is in [TESTING.md](TESTING.md).*
+
+![Component architecture](docs/images/architecture.png)
+
+*Component architecture, rendered verbatim from the Mermaid diagram in [`docs/architecture.md`](docs/architecture.md). The data-flow diagram with the human approval gate is in section 5. No fabricated screenshots are used anywhere — outputs are JSON and Markdown, shown in `modules/` and `TESTING.md`.*
 
 ## 12. Modules
 
