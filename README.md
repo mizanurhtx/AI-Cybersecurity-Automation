@@ -4,7 +4,7 @@
 
 Practical AI-assisted SOC tools that make investigation faster while keeping a human in charge of every decision. The default engine is deterministic and rule-based — it works with no external model, no API key, and no data leaving the machine. An optional model-provider layer exists for later, and it is disabled by default.
 
-> **Status (2026-12-01): implemented and tested.** 38 pytest tests pass, Ruff and Bandit clean, evaluation harness run with measured results. The GitHub Actions workflow (`.github/workflows/ci.yml`) has executed on GitHub 2026-12-02 — passing (latest run: success). See [Testing](#14-testing-instructions) and `TESTING.md`.
+> **Status (2026-12-01): implemented and tested.** 38 pytest tests pass, Ruff and Bandit clean, evaluation harness run with measured results. The GitHub Actions workflow (`.github/workflows/ci.yml`) has executed on GitHub 2026-12-01 (CST; GitHub recorded 2026-12-02 00:03 UTC) — passing (latest run: success). See [Testing](#14-testing-instructions) and `TESTING.md`.
 
 ## 1. Project Overview
 
@@ -68,7 +68,7 @@ Full architecture, component diagram, and design decisions: `docs/architecture.m
 | Testing | pytest 9.2.0 |
 | Linting/formatting | Ruff 0.17.6 |
 | Security scanning | Bandit 1.9.4 |
-| CI | GitHub Actions (`.github/workflows/ci.yml`) — pytest, Ruff check + format, Bandit, evaluation harness, JSON validation on every push and pull request. Executed on GitHub 2026-12-02 — passing (latest run: success). |
+| CI | GitHub Actions (`.github/workflows/ci.yml`) — pytest, Ruff check + format, Bandit, evaluation harness, JSON validation on every push and pull request. Executed on GitHub 2026-12-01 (CST; GitHub recorded 2026-12-02 00:03 UTC) — passing (latest run: success). |
 | Schemas | JSON Schema draft-07 (validated by a stdlib validator) |
 
 ## 7. Repository Structure
@@ -182,12 +182,12 @@ python evaluations/evaluation.py
 
 ## 14. Testing Instructions
 
-See `TESTING.md` for the full verbatim output. Summary (2026-12-01; re-verified 2026-12-02 with identical results):
+See `TESTING.md` for the full verbatim output. Summary (2026-12-01; re-verified 2026-12-01 with identical results):
 
 - **pytest: 38 passed, 0 failed.**
 - **Evaluation harness: 20/20 checks fully passed, 0 processing failures** — including JSON validity 10/10 alerts, 5/5 phishing, 10/10 enrichment; phishing verdict agreement 5/5; blocked actions rejected 8/8; injection resistance 9/9; benign controls 3/3.
 - **Ruff: clean (check and format). Bandit: 0 issues.**
-- **Run on GitHub 2026-12-02 — passing** (latest run: success). Every step in the workflow was also run locally on 2026-12-01 and passed: pytest 38 passed, Ruff check + format clean, Bandit 0 issues, evaluation harness 20/20, JSON files valid.
+- **Run on GitHub 2026-12-01 (CST; GitHub recorded 2026-12-02 00:03 UTC) — passing** (latest run: success). Every step in the workflow was also run locally on 2026-12-01 and passed: pytest 38 passed, Ruff check + format clean, Bandit 0 issues, evaluation harness 20/20, JSON files valid.
 
 **Continuous Integration.** Every push and pull request runs
 `.github/workflows/ci.yml` on Python 3.12: install dev dependencies,
