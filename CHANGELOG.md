@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented here.
 
-## [0.1.1] — 2026-12-02
+## [0.1.1] — 2026-12-01 (CI run recorded by GitHub as 2026-12-02 00:03 UTC)
 
 ### Fixed
 
@@ -18,7 +18,7 @@ All notable changes to this project will be documented here.
 ### Changed
 
 - Tests no longer repeat a `sys.path.insert(0, .../src)` preamble in every file; `pyproject.toml` now sets `pythonpath = ["src"]` for pytest (same as the Python-Security-Automation repo).
-- README and TESTING.md now state that GitHub Actions CI has executed and passes (latest run 2026-12-02, success), replacing the stale "not yet executed on GitHub" notes.
+- README and TESTING.md now state that GitHub Actions CI has executed and passes (latest run 2026-12-01, 18:03 CST — GitHub recorded 2026-12-02 00:03 UTC, success), replacing the stale "not yet executed on GitHub" notes.
 
 ## [0.1.0] — 2026-12-01
 

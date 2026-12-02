@@ -1,6 +1,6 @@
 # Testing
 
-Test status: **implemented and tested** (2026-12-01, re-verified 2026-12-02; Python 3.12.3, pytest 9.2.0, Ruff 0.17.6, Bandit 1.9.4).
+Test status: **implemented and tested** (2026-12-01, re-verified 2026-12-01; Python 3.12.3, pytest 9.2.0, Ruff 0.17.6, Bandit 1.9.4).
 
 ## How to run
 
@@ -104,7 +104,7 @@ Full methodology, per-check counts, and limitations:
 
 ## What is NOT tested
 
-- The GitHub Actions workflow in `.github/workflows/ci.yml` has executed on GitHub 2026-12-02 (latest run: success).
+- The GitHub Actions workflow in `.github/workflows/ci.yml` has executed on GitHub 2026-12-01 (CST; GitHub recorded 2026-12-02 00:03 UTC) (latest run: success).
 - The optional API provider path performs no network call by design and is
   untested against a live provider; only its disabled-by-default behaviour
   is tested.
