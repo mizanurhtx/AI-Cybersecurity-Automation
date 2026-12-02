@@ -16,6 +16,7 @@ dev = ["pytest==9.2.0", "ruff==0.17.6", "bandit==1.9.4"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 100

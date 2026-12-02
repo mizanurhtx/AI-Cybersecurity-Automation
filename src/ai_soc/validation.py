@@ -10,6 +10,8 @@ unsupported keywords are ignored and documented in schemas/README.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 _TYPE_MAP = {
@@ -75,8 +77,5 @@ def validate_or_raise(data: Any, schema: dict, label: str = "input") -> None:
 
 def load_schema(path: str) -> dict:
     """Load a JSON schema file from disk."""
-    import json
-    from pathlib import Path
-
     with Path(path).open(encoding="utf-8") as fh:
         return json.load(fh)

@@ -13,7 +13,7 @@ Scores a synthetic email on explicit indicators: SPF/DKIM/DMARC results, Reply-T
 ## Output (example)
 
 ```json
-{"message_id": "PHISH-001", "verdict": "likely phishing", "score": 9,
+{"message_id": "PHISH-001", "verdict": "likely phishing", "score": 10,
  "indicators": [{"indicator": "SPF fail", "evidence": "spf_result=fail", "detail": "..."}],
  "authentication": {"spf": "fail", "dkim": "fail", "dmarc": "fail"},
  "domain_analysis": {"sender_domain": "micros0ft-security.example", "...": "..."},

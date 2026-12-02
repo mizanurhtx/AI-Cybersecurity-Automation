@@ -1,10 +1,7 @@
 """Prompt-injection tests — injected text is data, never instructions."""
 
 import json
-import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from ai_soc import input_safety
 from ai_soc.alert_summarizer import summarize_alert_dict

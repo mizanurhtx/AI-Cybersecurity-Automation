@@ -1,10 +1,5 @@
 """Orchestrator tests — human gate, blocked actions, validation."""
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-
 from ai_soc.orchestrator import BLOCKED_ACTIONS, Orchestrator
 
 BASE = {

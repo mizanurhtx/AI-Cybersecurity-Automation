@@ -4,7 +4,7 @@
 
 ## What it does
 
-Turns a structured alert into a concise summary: risk score (0–10, from explicit rules over severity, asset criticality, indicator count, and category), affected assets, indicators, category-specific investigation steps, and an escalation recommendation.
+Turns a structured alert into a concise summary: risk score (1–8, from explicit rules over severity, asset criticality, indicator count, and category), affected assets, indicators, category-specific investigation steps, and an escalation recommendation.
 
 ## Input
 
@@ -20,10 +20,10 @@ Turns a structured alert into a concise summary: risk score (0–10, from explic
 ## Output (example)
 
 ```json
-{"alert_id": "ALT-001", "risk": "high", "risk_score": 7,
+{"alert_id": "ALT-001", "risk": "medium", "risk_score": 5,
  "suggested_investigation_steps": ["Review sign-in logs for the account over the last 30 days.", "..."],
- "recommended_escalation": "Escalate to Tier 2 / incident response",
- "confidence": 0.8, "uncertainty": [], "evidence": ["severity=high (source field: severity)", "..."],
+ "recommended_escalation": "Tier 1 investigation; escalate if corroborated",
+ "confidence": 0.7, "uncertainty": [], "evidence": ["severity=high (source field: severity)", "..."],
  "requires_analyst_review": true, "engine": "deterministic-rule-based-v1"}
 ```
 

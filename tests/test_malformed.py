@@ -1,11 +1,6 @@
 """Malformed-input handling tests."""
 
-import sys
-from pathlib import Path
-
 import pytest
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from ai_soc.orchestrator import Orchestrator
 from ai_soc.phishing_analyzer import analyze_phishing_dict

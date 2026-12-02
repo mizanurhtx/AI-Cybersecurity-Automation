@@ -8,6 +8,7 @@ and requires_analyst_review=True.
 __version__ = "0.1.0"
 __all__ = [
     "alert_summarizer",
+    "input_safety",
     "investigation_assistant",
     "orchestrator",
     "phishing_analyzer",

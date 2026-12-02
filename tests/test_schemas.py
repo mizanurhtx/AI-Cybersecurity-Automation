@@ -1,10 +1,7 @@
 """Schema validation tests — every dataset record must pass its schema."""
 
 import json
-import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from ai_soc.validation import load_schema, validate
 

@@ -78,7 +78,7 @@ class Alert:
 
 
 def _risk_score(alert: Alert) -> tuple[int, list[str]]:
-    """Score 0-10 from explicit rules; returns (score, evidence strings)."""
+    """Score 1-8 from explicit rules; returns (score, evidence strings)."""
     score = SEVERITY_SCORE[alert.severity]
     evidence = [f"severity={alert.severity} (source field: severity)"]
     if alert.asset_criticality == "high":

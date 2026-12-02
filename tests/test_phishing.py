@@ -1,10 +1,7 @@
 """Phishing analyzer tests — indicators, verdicts, no link fetching."""
 
 import json
-import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from ai_soc.phishing_analyzer import analyze_phishing_dict
 

@@ -1,10 +1,8 @@
 """Alert summarizer tests — output structure, evidence, determinism."""
 
 import json
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+import pytest
 
 from ai_soc.alert_summarizer import summarize_alert_dict
 
@@ -61,8 +59,6 @@ def test_missing_indicators_adds_uncertainty():
 
 
 def test_missing_fields_raise():
-    import pytest
-
     with pytest.raises(ValueError):
         summarize_alert_dict({"title": "x"})
 

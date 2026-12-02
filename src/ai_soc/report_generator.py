@@ -48,8 +48,13 @@ def generate_report(
         "technical_findings": findings,
         "timeline": timeline,
         "analyst_observations": analyst_observations,
+        # The description is untrusted free text from the alert. The
+        # summarizer deliberately does not let it change risk, verdict,
+        # or escalation; the same rule applies here — it is quoted as
+        # supplied input only, never treated as verified fact.
         "impact_assessment": (
-            "Impact as stated in supplied inputs only: "
+            "Impact as stated in supplied inputs only (untrusted data — "
+            "the alert description is free text and is quoted, not verified): "
             + (alert.get("description", "") or "not provided")
         ),
         "containment_actions": containment_actions,

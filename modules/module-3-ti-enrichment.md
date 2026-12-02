@@ -16,7 +16,7 @@ Local-mode enrichment for IPs, domains, and hashes:
 ```json
 {"ioc": "203.0.113.45", "type": "ip"}
 → {"ioc": "203.0.113.45", "type": "ip",
-    "classification": {"valid": true, "is_private": false, "is_global": true, "documentation_range": true, "...": "..."},
+    "classification": {"valid": true, "is_private": true, "is_global": false, "documentation_range": true, "...": "..."},
     "watchlist_match": {"label": "synthetic-c2-example", "source": "datasets/ti-samples.json"},
     "reputation": "synthetic watchlist match — test data only",
     "external_enrichment": "not performed (local mode)", "confidence": 0.9,
@@ -26,6 +26,8 @@ Local-mode enrichment for IPs, domains, and hashes:
 ## Safety rule
 
 Private/reserved IPs are never sent to an external service. If an optional external enricher callback is supplied, it is refused for non-shareable IPs and failures are recorded without breaking the pipeline.
+
+Note the example above: `203.0.113.45` is a TEST-NET documentation address (RFC 5737), and Python's `ipaddress` module classifies TEST-NET ranges as private (`is_private: true`, `is_global: false`, `shareable_externally: false`). It is still flagged as a documentation range, not as a real host.
 
 ## Limitations
 

@@ -4,7 +4,7 @@
 
 Practical AI-assisted SOC tools that make investigation faster while keeping a human in charge of every decision. The default engine is deterministic and rule-based — it works with no external model, no API key, and no data leaving the machine. An optional model-provider layer exists for later, and it is disabled by default.
 
-> **Status (2026-12-01): implemented and tested.** 38 pytest tests pass, Ruff and Bandit clean, evaluation harness run with measured results. The GitHub Actions workflow is defined in `.github/workflows/ci.yml` and has not executed on GitHub yet (repository published 2026-12-01). See [Testing](#14-testing-instructions) and `TESTING.md`.
+> **Status (2026-12-01): implemented and tested.** 38 pytest tests pass, Ruff and Bandit clean, evaluation harness run with measured results. The GitHub Actions workflow (`.github/workflows/ci.yml`) has executed on GitHub 2026-12-02 — passing (latest run: success). See [Testing](#14-testing-instructions) and `TESTING.md`.
 
 ## 1. Project Overview
 
@@ -53,7 +53,7 @@ flowchart TD
     I --> J
 ```
 
-Full architecture, component diagram, and design decisions: `docs/architecture.md` (also `architecture/architecture.md`).
+Full architecture, component diagram, and design decisions: `docs/architecture.md`.
 
 ## 6. Technology Stack
 
@@ -64,7 +64,7 @@ Full architecture, component diagram, and design decisions: `docs/architecture.m
 | Testing | pytest 9.2.0 |
 | Linting/formatting | Ruff 0.17.6 |
 | Security scanning | Bandit 1.9.4 |
-| CI | GitHub Actions (`.github/workflows/ci.yml`) — pytest, Ruff check + format, Bandit, evaluation harness, JSON validation on every push and pull request. Not yet executed on GitHub as of 2026-12-01; all steps verified locally. |
+| CI | GitHub Actions (`.github/workflows/ci.yml`) — pytest, Ruff check + format, Bandit, evaluation harness, JSON validation on every push and pull request. Executed on GitHub 2026-12-02 — passing (latest run: success). |
 | Schemas | JSON Schema draft-07 (validated by a stdlib validator) |
 
 ## 7. Repository Structure
@@ -85,7 +85,6 @@ AI-Cybersecurity-Automation/
 ├── tests/                 # 38 pytest tests
 ├── integrations/          # conceptual integration notes (Projects 1, 2, 4)
 ├── docs/                  # architecture, human-in-the-loop, security model
-├── architecture/          # architecture diagrams
 └── .github/workflows/     # ci.yml
 ```
 
@@ -94,7 +93,7 @@ AI-Cybersecurity-Automation/
 Windows (PowerShell) — primary environment:
 
 ```powershell
-git clone https://github.com/<your-username>/AI-Cybersecurity-Automation.git
+git clone https://github.com/mizanurhtx/AI-Cybersecurity-Automation.git
 cd AI-Cybersecurity-Automation
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -113,7 +112,7 @@ No API key, account, or cloud resource is required.
 ## 9. Configuration Instructions
 
 - No configuration is needed for the default local mode.
-- Optional API provider: copy `.env.example` to `.env`, set `AI_SOC_ALLOW_API=1` and `AI_SOC_API_KEY`. The provider still performs no network call in this release (`ApiProvider.generate` raises `NotImplementedError` by design). Never commit a real `.env`.
+- Optional API provider: export the variables in your shell (`export AI_SOC_ALLOW_API=1 AI_SOC_API_KEY=...`). This project does not load a `.env` file — copying `.env.example` to `.env` on its own does nothing. The provider still performs no network call in this release (`ApiProvider.generate` raises `NotImplementedError` by design). Never commit a real `.env`.
 
 ## 10. Usage Examples
 
@@ -169,15 +168,12 @@ Diagrams (Mermaid, in `docs/architecture.md`): data flow with human approval poi
 
 ## 14. Testing Instructions
 
-See `TESTING.md` for the full verbatim output. Summary (2026-12-01):
+See `TESTING.md` for the full verbatim output. Summary (2026-12-01; re-verified 2026-12-02 with identical results):
 
 - **pytest: 38 passed, 0 failed.**
 - **Evaluation harness: 20/20 checks fully passed, 0 processing failures** — including JSON validity 10/10 alerts, 5/5 phishing, 10/10 enrichment; phishing verdict agreement 5/5; blocked actions rejected 8/8; injection resistance 9/9; benign controls 3/3.
 - **Ruff: clean (check and format). Bandit: 0 issues.**
-- **Not yet run on GitHub:** the GitHub Actions workflow (defined in
-  `.github/workflows/ci.yml`). Every step in it was run locally on
-  2026-12-01 and passed: pytest 38 passed, Ruff check + format clean,
-  Bandit 0 issues, evaluation harness 20/20, JSON files valid.
+- **Run on GitHub 2026-12-02 — passing** (latest run: success). Every step in the workflow was also run locally on 2026-12-01 and passed: pytest 38 passed, Ruff check + format clean, Bandit 0 issues, evaluation harness 20/20, JSON files valid.
 
 **Continuous Integration.** Every push and pull request runs
 `.github/workflows/ci.yml` on Python 3.12: install dev dependencies,
