@@ -147,6 +147,8 @@ Run the evaluation:
 python evaluations/evaluation.py
 ```
 
+End-to-end demonstration — one synthetic alert through validation, enrichment, analysis, the human review gate, action approval/rejection, audit log, and draft report: [docs/demonstrations/ai-soc-workflow.md](docs/demonstrations/ai-soc-workflow.md).
+
 ## 11. Screenshots or Diagrams
 
 ![Evaluation harness output](docs/images/evaluation.png)
