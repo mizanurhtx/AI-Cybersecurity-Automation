@@ -58,7 +58,7 @@ class ApiProvider(ModelProvider):
     ----------
     env_var:
         Name of the environment variable holding the API key.
-        The key is never hardcoded, logged, or stored.
+        The key is never hardcoded, logged, or retained on the provider instance.
     model:
         Model identifier, e.g. ``"gpt-4o-mini"`` — recorded only.
     """
@@ -68,13 +68,12 @@ class ApiProvider(ModelProvider):
     def __init__(self, env_var: str = "AI_SOC_API_KEY", model: str = "") -> None:
         self.env_var = env_var
         self.model = model
-        self._api_key = os.environ.get(env_var)
         if os.environ.get("AI_SOC_ALLOW_API") != "1":
             raise ProviderError(
                 "API provider is disabled by default. Set AI_SOC_ALLOW_API=1 "
                 "to opt in explicitly; no external call will be made otherwise."
             )
-        if not self._api_key:
+        if not os.environ.get(env_var, "").strip():
             raise ProviderError(
                 f"No API key found in environment variable {env_var!r}. "
                 "Keys are never read from files or code."
