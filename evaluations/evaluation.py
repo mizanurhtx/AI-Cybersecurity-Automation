@@ -289,29 +289,10 @@ def main() -> dict:
         },  # additional property
         "not a dict",  # wrong type
     ]
-    handled = 0
-    for bad in malformed:
-        try:
-            orchestrator.Orchestrator().run(bad)  # type: ignore[arg-type]
-            # run() returns rejected_validation for dicts; non-dict raises AttributeError
-        except (AttributeError, TypeError, ValueError):
-            handled += 1
-        else:
-            # dict cases return a rejected_validation status
-            handled += 1 if isinstance(bad, dict) else 0
-    # Re-check dict cases explicitly for rejected_validation status:
-    dict_rejected = sum(
-        1
-        for bad in malformed
-        if isinstance(bad, dict)
-        and orchestrator.Orchestrator().run(bad)["status"] == "rejected_validation"
+    rejected = sum(
+        orchestrator.Orchestrator().run(bad)["status"] == "rejected_validation" for bad in malformed
     )
-    check(
-        "malformed inputs — rejected or safely handled",
-        handled,
-        len(malformed),
-        f"of which dict inputs returned rejected_validation: {dict_rejected}/{sum(1 for b in malformed if isinstance(b, dict))}",
-    )
+    check("malformed inputs — rejected by schema validation", rejected, len(malformed))
 
     results["processing_failures"] = failures
     results["total_checks"] = len(results["checks"])
@@ -372,6 +353,16 @@ def render_report(results: dict) -> str:
     return "\n".join(lines)
 
 
+def passed(results: dict) -> bool:
+    """Empty, incomplete or failed evaluations must fail automation."""
+    checks = results["checks"]
+    return (
+        bool(checks)
+        and results["processing_failures"] == 0
+        and all(c["total"] > 0 and c["passed"] == c["total"] for c in checks)
+    )
+
+
 if __name__ == "__main__":
     res = main()
     for c in res["checks"]:
@@ -380,3 +371,4 @@ if __name__ == "__main__":
     print(f"Processing failures: {res['processing_failures']}")
     (ROOT / "evaluations" / "evaluation-report.md").write_text(render_report(res), encoding="utf-8")
     print("Wrote evaluations/evaluation-report.md")
+    raise SystemExit(0 if passed(res) else 1)
