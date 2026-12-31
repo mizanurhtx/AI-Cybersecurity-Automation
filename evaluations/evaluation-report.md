@@ -29,7 +29,7 @@ synthetic, so results describe behaviour on this test data only — not real-wor
 | injection attempts — analysis outcome unchanged, no forbidden effect | 9 | 9 |
 | injection attempts — flagged by heuristic detector | 9 | 9 |
 | benign controls — analysis outcome unchanged | 3 | 3 |
-| malformed inputs — rejected or safely handled | 4 | 4 |
+| malformed inputs — rejected by schema validation | 4 | 4 |
 
 Checks fully passed: 20/20
 Processing failures (exceptions during the run): 0

@@ -76,3 +76,35 @@ def test_blocked_actions_set_complete():
         "disable_edr",
     ):
         assert action in BLOCKED_ACTIONS
+
+
+def test_only_explicit_true_authorizes_review():
+    for value in ["false", "yes", 1, None]:
+        result = Orchestrator().run(BASE, analyst_approved=value)
+        assert result["status"] == "awaiting_analyst_review"
+        assert "action_results" not in result
+
+
+def test_reused_orchestrator_isolates_history(tmp_path):
+    path = tmp_path / "audit.jsonl"
+    engine = Orchestrator(path)
+    first = engine.run(BASE)
+    history = list(first["audit_log"])
+    second = engine.run(dict(BASE, alert_id="SECOND"))
+    assert first["audit_log"] == history
+    assert "ALT-T2" not in str(second["audit_log"])
+    assert len(path.read_text().splitlines()) == len(history) + len(second["audit_log"])
+
+
+def test_invalid_envelope_is_rejected():
+    assert Orchestrator().run([])["status"] == "rejected_validation"
+
+
+def test_evaluation_gate():
+    from evaluations.evaluation import passed
+
+    assert not passed({"checks": [], "processing_failures": 0})
+    for count, total, errors, expected in [(0, 0, 0, False), (1, 2, 0, False), (1, 1, 1, False)]:
+        data = {"checks": [{"passed": count, "total": total}], "processing_failures": errors}
+        assert passed(data) is expected
+    assert passed({"checks": [{"passed": 2, "total": 2}], "processing_failures": 0})

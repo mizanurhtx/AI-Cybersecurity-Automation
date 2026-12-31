@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -85,7 +85,7 @@ class Orchestrator:
 
     def _audit(self, step: str, detail: str, status: str = "ok") -> None:
         entry = {
-            "timestamp": datetime.now(UTC).isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "step": step,
             "status": status,
             "detail": detail,
@@ -135,7 +135,10 @@ class Orchestrator:
         requested_actions: list[str] | None = None,
     ) -> dict[str, Any]:
         """Run the workflow. Returns the full pipeline result."""
-        self._audit("alert_received", f"alert_id={alert.get('alert_id')}")
+        # A returned result owns its history. The optional JSONL file spans runs.
+        self.audit_log = []
+        alert_id = alert.get("alert_id") if isinstance(alert, dict) else None
+        self._audit("alert_received", f"alert_id={alert_id}")
         # 1. Validation
         try:
             validate_or_raise(alert, ALERT_SCHEMA, label="alert")
@@ -173,7 +176,7 @@ class Orchestrator:
             f"summary risk={summary['risk']}, related events={len(assistance['related_events'])}",
         )
         # 5. Human gate — nothing proceeds past here without approval.
-        if not analyst_approved:
+        if analyst_approved is not True:
             self._audit(
                 "analyst_review",
                 "awaiting analyst review — pipeline paused",
